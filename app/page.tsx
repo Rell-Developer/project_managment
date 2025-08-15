@@ -1,101 +1,152 @@
-import Image from "next/image";
+"use client"
+import { useEffect, useState, useMemo } from "react";
+import ProjectCard, { HeaderTable } from "@/app/components/ProjectCard";
+import ProjectsDB from "@/app/lib/projects.json";
+import type { ProjectT } from "./types";
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  
+  const [projects, setProjects] = useState<ProjectT[]>([]);
+  const [filteredProjects, setFilteredProjects] = useState<ProjectT[]>([]);
+  const [search, setSearch] = useState("");
+  const [currency, setCurrency] = useState("");
+  const [status, setStatus] = useState("");
+  const [priority, setPriority] = useState("");
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+  // Aplicamos los filtros
+  useEffect(() => {
+    if(projects.length == 0){
+      const main = () => {
+        setProjects(ProjectsDB);
+        setFilteredProjects(ProjectsDB);
+      }
+      main();
+    }else{
+      applyFilters();
+    }
+  }, [search, currency, status, priority]);
+  
+  // Aplicamos filtros
+  const applyFilters = () => {
+    let newProjects = projects;
+    
+    if(search != ""){
+      newProjects = newProjects.filter( project => project.name == search);
+    }
+  
+    if (currency != "") {
+      newProjects = newProjects.filter( project => project.currency == currency);
+    }
+  
+    if (status != "") {
+      newProjects = newProjects.filter( project => project.status == status);
+    }
+  
+    if (priority != "") {
+      newProjects = newProjects.filter( project => project.priority == priority);
+    }
+  
+    setFilteredProjects(newProjects);
+  }
+
+  return (
+    <>
+      {/* Main */}
+      <main>
+        <div className="px-5 mt-5 w-full grid grid-cols-12 items-center">
+          {/* Buscador */}
+          <div className="col-span-12 lg:col-span-4 xl:col-span-6">
+            <input 
+              className="w-full border shadow bg-slate-50 px-5 py-3 rounded-lg text-black" 
+              type="text" 
+              name="search" 
+              id="search" 
+              placeholder="Buscar por nombre del proyecto"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          </div>
+          {/* Filtros */}
+          <div className="col-span-12 lg:col-span-8 xl:col-span-6 flex flex-col md:flex-row justify-end md:space-x-2 mt-2 space-y-2 md:space-y-0">
+            <select value={currency} onChange={(e) => setCurrency(e.target.value)} className="border shadow bg-slate-50 px-5 py-3 rounded-lg text-black" name="filterbyCurrency" id="filterbyCurrency">
+              <option value="">Filtrar por moneda</option>
+              <option value="RSD">RSD</option>
+              <option value="CNY">CNY</option>
+              <option value="IDR">IDR</option>
+              <option value="GTQ">GTQ</option>
+              <option value="RUB">RUB</option>
+              <option value="INR">INR</option>
+              <option value="PHP">PHP</option>
+              <option value="EUR">EUR</option>
+              <option value="IRR">IRR</option>
+              <option value="PLN">PLN</option>
+              <option value="ARS">ARS</option>
+              <option value="COP">COP</option>
+              <option value="CZK">CZK</option>
+              <option value="VND">VND</option>
+              <option value="USD">USD</option>
+              <option value="BGN">BGN</option>
+              <option value="BRL">BRL</option>
+              <option value="UAH">UAH</option>
+              <option value="SAR">SAR</option>
+              <option value="CAD">CAD</option>
+              <option value="THB">THB</option>
+              <option value="SEK">SEK</option>
+              <option value="TMT">TMT</option>
+              <option value="GNF">GNF</option>
+              <option value="ILS">ILS</option>
+              <option value="XOF">XOF</option>
+              <option value="BDT">BDT</option>
+              <option value="JPY">JPY</option>
+              <option value="NGN">NGN</option>
+              <option value="BOB">BOB</option>
+              <option value="JOD">JOD</option>
+              <option value="UYU">UYU</option>
+              <option value="YER">YER</option>
+              <option value="NOK">NOK</option>
+              <option value="PKR">PKR</option>
+              <option value="CUP">CUP</option>
+            </select>
+            <select value={status} onChange={(e) => setStatus(e.target.value)} className="border shadow bg-slate-50 px-5 py-3 rounded-lg text-black" name="filterbyStatus" id="filterbyStatus">
+              <option value="">Filtrar por estatus</option>
+              <option value="Por iniciar">Por Iniciar</option>
+              <option value="En progreso">En Progreso</option>
+              <option value="Completado">Completado</option>
+              <option value="Detenido">Detenido</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+            <select value={priority} onChange={(e) => setPriority(e.target.value)} className="border shadow bg-slate-50 px-5 py-3 rounded-lg text-black" name="filterbyPriority" id="filterbyPriority">
+              <option value="">Filtrar por prioridad</option>
+              <option value="Bajo">Bajo</option>
+              <option value="Normal">Normal</option>
+              <option value="Medio">Medio</option>
+              <option value="Alto">Alto</option>
+              <option value="Urgente">Urgente</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Tabla */}
+        <div className="p-5 text-black">
+          {/* Header */}
+          <HeaderTable/>
+          {/* Body */}
+          {
+            filteredProjects.map( item => 
+              <ProjectCard key={item.id} project={{ 
+                id: item.id,
+                title: item.name,
+                start_date: item.start_date,
+                deadline: item.deadline,
+                currency: item.currency,
+                status: item.status,
+                members: item.members,
+                priority: item.priority
+              }}/>
+            )
+          }
         </div>
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+    </>
   );
 }

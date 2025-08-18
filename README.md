@@ -9,3 +9,7 @@ Para el desarrollo de este proyecto utilicé las siguientes tecnologias:
 - React Icons: Para el uso de iconos en la webapp.
 - Tailwindcss: Framework de CSS para los estilos.
 - Typescript: Lenguaje de programación usado para tener el plus del tipado de datos.
+
+Para la ejecución del proyecto (previamente se debe contar con una versión de nodejs mayor a la v18) se deben seguir los siguientes pasos:
+- En el directorio del proyecto ejecutar el siguiente comando: npm install, esto instalará las dependencias del proyecto.
+- Luego de instalar las dependencias, se debe ejecutar el siguiente comando: npm run dev, esto ejecutará el proyecto en modo desarrollador.

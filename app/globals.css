@@ -5,12 +5,24 @@
 :root {
   --background: #ffffff;
   --foreground: #303030;
+
+  --color-1: #BFC6D4;
+  --color-2: #D1D6E0;
+  --color-3: #E0E4EB;
+  --color-4: #F0F1F5;
+  --color-5: #fff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #ededed;
+    --background: #0A0E15;
     --foreground: #ededed;
+  
+    --color-1: #667085;
+    --color-2: #4E5766;
+    --color-3: #37404F;
+    --color-4: #202531;
+    --color-5: #0A0E15;
   }
 }
 

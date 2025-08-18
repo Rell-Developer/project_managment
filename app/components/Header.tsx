@@ -1,16 +1,18 @@
 import Link from "next/link";
+import { FaHome, FaChartPie } from "react-icons/fa";
+import type { NavItemProps } from "../types";
 
 // Header
 const Header = () => {
     return (
-        <header className="bg-slate-50 py-5 shadow">
+        <header className="bg-color2 py-5 shadow">
             <nav className="px-3 md:px-0 w-full md:w-5/6 mx-auto flex justify-between items-center">
-                <h3 className="text-black font-bold uppercase">Project Managment</h3>
+                <Link className="font-bold uppercase" href={"/"}>Project Managment</Link>
                 <div className="flex">
                     {/* Inicio */}
-                    <NavItem title="Home" direction="/"/>
+                    <NavItem title="Home" direction="/" icon="home"/>
                     {/* Dashboard */}
-                    <NavItem title="Dashboard" direction="/graphs"/>
+                    <NavItem title="Dashboard" direction="/graphs" icon="graphs"/>
                 </div>
             </nav>
         </header>
@@ -18,10 +20,13 @@ const Header = () => {
 }
 
 // NavItem
-const NavItem = ({ title, direction }: { title: string; direction: string }) => {
+const NavItem = ({ title, direction, icon }: NavItemProps) => {
     return (
-        <div className="mx-5 text-black">
-            <Link href={direction}>
+        <div className="mx-5">
+            <Link href={direction} className="flex items-center space-x-2">
+                {
+                    icon == "home" ? <FaHome/>:<FaChartPie/>
+                }
                 <p>
                     { title }
                 </p>

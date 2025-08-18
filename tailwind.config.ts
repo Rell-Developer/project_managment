@@ -11,6 +11,11 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        color1: "var(--color-1)",
+        color2: "var(--color-2)",
+        color3: "var(--color-3)",
+        color4: "var(--color-4)",
+        color5: "var(--color-5)"
       },
     },
   },

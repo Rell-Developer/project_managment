@@ -29,9 +29,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {/* Navegador */}
-        <Header/>
-        {children}
+          {/* Navegador */}
+          <Header/>
+          {children}
       </body>
     </html>
   );

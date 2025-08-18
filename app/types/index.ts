@@ -17,3 +17,43 @@ export type ProjectT = {
     priority: string;
     members: MemberT[];
 }
+
+export type ValueGraphT = {
+    value: number,
+    name: string
+}
+
+export type GraphsT = {
+    statusProjects: ValueGraphT[];
+    priorityProjects: ValueGraphT[];
+    projectsPerMonths: ValueGraphT[];
+}
+
+export type GraphPropsT = {
+    htmlId: string, 
+    data: ValueGraphT[], 
+    title: string, 
+    subtitle?: string 
+}
+
+export type ProjectCardPropsT = {
+    project: ProjectT;
+}
+
+export type PriorityCardPropsT = {
+    project: ProjectT;
+}
+
+export type MemberAvatarPropsT = {
+    member: MemberT
+}
+
+export type NavItemProps = {
+    title: string; 
+    direction: string; 
+    icon: string;
+}
+
+export type SpinnerPropsT = {
+    title?: string;
+}

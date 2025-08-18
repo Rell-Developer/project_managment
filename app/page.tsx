@@ -1,8 +1,9 @@
 "use client"
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import ProjectCard, { HeaderTable } from "@/app/components/ProjectCard";
 import ProjectsDB from "@/app/lib/projects.json";
 import type { ProjectT } from "./types";
+import Spinner from "./components/Spinner";
 
 export default function Home() {
   
@@ -12,9 +13,34 @@ export default function Home() {
   const [currency, setCurrency] = useState("");
   const [status, setStatus] = useState("");
   const [priority, setPriority] = useState("");
+  const [loading, setLoading] = useState(true);
 
   // Aplicamos los filtros
   useEffect(() => {
+    // Aplicamos filtros
+    const applyFilters = () => {
+      let newProjects = projects;
+      
+      if(search != ""){
+        newProjects = newProjects.filter( project => project.name == search);
+      }
+    
+      if (currency != "") {
+        newProjects = newProjects.filter( project => project.currency == currency);
+      }
+    
+      if (status != "") {
+        newProjects = newProjects.filter( project => project.status == status);
+      }
+    
+      if (priority != "") {
+        newProjects = newProjects.filter( project => project.priority == priority);
+      }
+    
+      setFilteredProjects(newProjects);
+    }
+
+    // Establecemos los proyectos cuando no esten llenos en el state
     if(projects.length == 0){
       const main = () => {
         setProjects(ProjectsDB);
@@ -22,32 +48,12 @@ export default function Home() {
       }
       main();
     }else{
+      // De lo contrario, solo aplicamos la logica de los filtros
       applyFilters();
     }
-  }, [search, currency, status, priority]);
+    setLoading(false);
+  }, [search, currency, status, priority, projects]);
   
-  // Aplicamos filtros
-  const applyFilters = () => {
-    let newProjects = projects;
-    
-    if(search != ""){
-      newProjects = newProjects.filter( project => project.name == search);
-    }
-  
-    if (currency != "") {
-      newProjects = newProjects.filter( project => project.currency == currency);
-    }
-  
-    if (status != "") {
-      newProjects = newProjects.filter( project => project.status == status);
-    }
-  
-    if (priority != "") {
-      newProjects = newProjects.filter( project => project.priority == priority);
-    }
-  
-    setFilteredProjects(newProjects);
-  }
 
   return (
     <>
@@ -57,7 +63,7 @@ export default function Home() {
           {/* Buscador */}
           <div className="col-span-12 lg:col-span-4 xl:col-span-6">
             <input 
-              className="w-full border shadow bg-slate-50 px-5 py-3 rounded-lg text-black" 
+              className="w-full border shadow bg-color2 px-5 py-3 rounded-lg" 
               type="text" 
               name="search" 
               id="search" 
@@ -68,7 +74,7 @@ export default function Home() {
           </div>
           {/* Filtros */}
           <div className="col-span-12 lg:col-span-8 xl:col-span-6 flex flex-col md:flex-row justify-end md:space-x-2 mt-2 space-y-2 md:space-y-0">
-            <select value={currency} onChange={(e) => setCurrency(e.target.value)} className="border shadow bg-slate-50 px-5 py-3 rounded-lg text-black" name="filterbyCurrency" id="filterbyCurrency">
+            <select value={currency} onChange={(e) => setCurrency(e.target.value)} className="border shadow bg-color2 px-5 py-3 rounded-lg" name="filterbyCurrency" id="filterbyCurrency">
               <option value="">Filtrar por moneda</option>
               <option value="RSD">RSD</option>
               <option value="CNY">CNY</option>
@@ -107,7 +113,7 @@ export default function Home() {
               <option value="PKR">PKR</option>
               <option value="CUP">CUP</option>
             </select>
-            <select value={status} onChange={(e) => setStatus(e.target.value)} className="border shadow bg-slate-50 px-5 py-3 rounded-lg text-black" name="filterbyStatus" id="filterbyStatus">
+            <select value={status} onChange={(e) => setStatus(e.target.value)} className="border shadow bg-color2 px-5 py-3 rounded-lg" name="filterbyStatus" id="filterbyStatus">
               <option value="">Filtrar por estatus</option>
               <option value="Por iniciar">Por Iniciar</option>
               <option value="En progreso">En Progreso</option>
@@ -115,7 +121,7 @@ export default function Home() {
               <option value="Detenido">Detenido</option>
               <option value="Cancelado">Cancelado</option>
             </select>
-            <select value={priority} onChange={(e) => setPriority(e.target.value)} className="border shadow bg-slate-50 px-5 py-3 rounded-lg text-black" name="filterbyPriority" id="filterbyPriority">
+            <select value={priority} onChange={(e) => setPriority(e.target.value)} className="border shadow bg-color2 px-5 py-3 rounded-lg" name="filterbyPriority" id="filterbyPriority">
               <option value="">Filtrar por prioridad</option>
               <option value="Bajo">Bajo</option>
               <option value="Normal">Normal</option>
@@ -127,23 +133,29 @@ export default function Home() {
         </div>
 
         {/* Tabla */}
-        <div className="p-5 text-black">
-          {/* Header */}
-          <HeaderTable/>
-          {/* Body */}
+        <div className="p-5">
           {
-            filteredProjects.map( item => 
-              <ProjectCard key={item.id} project={{ 
-                id: item.id,
-                title: item.name,
-                start_date: item.start_date,
-                deadline: item.deadline,
-                currency: item.currency,
-                status: item.status,
-                members: item.members,
-                priority: item.priority
-              }}/>
-            )
+            loading ? 
+              <Spinner/>:
+              <>
+                {/* Header */}
+                <HeaderTable/>
+                {/* Body */}
+                {
+                  filteredProjects.map( item => 
+                    <ProjectCard key={item.id} project={{ 
+                      id: item.id,
+                      name: item.name,
+                      start_date: item.start_date,
+                      deadline: item.deadline,
+                      currency: item.currency,
+                      status: item.status,
+                      members: item.members,
+                      priority: item.priority
+                    }}/>
+                  )
+                }
+              </>
           }
         </div>
       </main>
